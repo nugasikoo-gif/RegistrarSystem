@@ -92,16 +92,30 @@ if (!function_exists('isNavActive')) {
 <body class="<?php echo !empty($hide_nav) ? 'auth-clean-body' : ''; ?>">
 
     <!-- CTU Branded Lightweight Preloader -->
-    <!--<div id="ctuPreloader" class="ctu-preloader" aria-hidden="true">
-    <div class="ctu-preloader-inner">
-        <div class="ctu-preloader-logo-wrap">
-            <img src="<?php echo url('assets/images/ctu-logo.png?v=3'); ?>" alt="CTU" class="ctu-preloader-logo">
-            <div class="ctu-preloader-spinner"></div>
+    <div id="ctuPreloader" class="ctu-preloader" role="status" aria-live="polite" aria-label="Loading CTU Registrar">
+        <div class="ctu-preloader-inner">
+            <img src="<?php echo url('assets/images/ctu-logo.png?v=3'); ?>" alt="CTU Logo" class="ctu-preloader-logo">
+            <div class="ctu-preloader-text">CTU Registrar</div>
+            <div class="ctu-preloader-subtitle">DAANBANTAYAN CAMPUS</div>
+            <div class="ctu-preloader-spinner" aria-hidden="true"></div>
         </div>
-        <div class="ctu-preloader-text">CTU Registrar</div>
-        <div class="ctu-preloader-bar"><div class="ctu-preloader-bar-fill"></div></div>
     </div>
-</div>-->
+    <script>
+    (function () {
+        var p = document.getElementById('ctuPreloader');
+        if (!p) return;
+        // On dashboard pages, let the dashboard skeleton loader handle the loading state
+        if (window.location.pathname.indexOf('dashboard.php') !== -1) {
+            p.classList.add('is-hidden');
+            p.setAttribute('aria-hidden', 'true');
+        } else {
+            setTimeout(function () {
+                p.classList.add('is-hidden');
+                p.setAttribute('aria-hidden', 'true');
+            }, 3500);
+        }
+    })();
+    </script>
 
     <?php if (empty($hide_nav)): ?>
         <?php if (isLoggedIn()): ?>
@@ -248,6 +262,12 @@ if (!function_exists('isNavActive')) {
                                         <span>Get Queue</span>
                                     </a>
                                 </li>
+                                <li class="sidebar-nav-item">
+                                    <a class="sidebar-nav-link <?php echo isNavActive('clearance.php'); ?>" href="<?php echo url('student/clearance.php'); ?>">
+                                        <i class="bi bi-patch-check"></i>
+                                        <span>Clearance</span>
+                                    </a>
+                                </li>
 
                             <?php elseif ($user_role === 'staff'): ?>
                                 <!-- Staff Navigation Links -->
@@ -270,9 +290,21 @@ if (!function_exists('isNavActive')) {
                                     </a>
                                 </li>
                                 <li class="sidebar-nav-item">
-                                    <a class="sidebar-nav-link <?php echo isNavActive('graduate_tracer.php'); ?>" href="<?php echo url('staff/graduate_tracer.php'); ?>">
-                                        <i class="bi bi-person-workspace"></i>
-                                        <span>Graduate Tracer</span>
+                                    <a class="sidebar-nav-link <?php echo isNavActive('reports.php'); ?>" href="<?php echo url('staff/reports.php'); ?>">
+                                        <i class="bi bi-printer"></i>
+                                        <span>Reports</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-nav-item">
+                                    <a class="sidebar-nav-link <?php echo isNavActive('released_documents.php'); ?>" href="<?php echo url('staff/released_documents.php'); ?>">
+                                        <i class="bi bi-box-seam"></i>
+                                        <span>Released Documents</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-nav-item">
+                                    <a class="sidebar-nav-link <?php echo isNavActive('clearance_management.php'); ?>" href="<?php echo url('staff/clearance_management.php'); ?>">
+                                        <i class="bi bi-patch-check"></i>
+                                        <span>Clearance</span>
                                     </a>
                                 </li>
 
@@ -303,9 +335,15 @@ if (!function_exists('isNavActive')) {
                                     </a>
                                 </li>
                                 <li class="sidebar-nav-item">
-                                    <a class="sidebar-nav-link <?php echo isNavActive('graduate_tracer.php'); ?>" href="<?php echo url('admin/graduate_tracer.php'); ?>">
-                                        <i class="bi bi-person-workspace"></i>
-                                        <span>Graduate Tracer</span>
+                                    <a class="sidebar-nav-link <?php echo isNavActive('released_documents.php'); ?>" href="<?php echo url('admin/released_documents.php'); ?>">
+                                        <i class="bi bi-box-seam"></i>
+                                        <span>Released Documents</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-nav-item">
+                                    <a class="sidebar-nav-link <?php echo isNavActive('clearance_management.php'); ?>" href="<?php echo url('admin/clearance_management.php'); ?>">
+                                        <i class="bi bi-patch-check"></i>
+                                        <span>Clearance Log</span>
                                     </a>
                                 </li>
                             <?php endif; ?>

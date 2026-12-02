@@ -1709,3 +1709,122 @@ select.auth-input-control option {
     .table-responsive { overflow: visible !important; }
     body { background: #fff !important; }
 }
+
+
+/* ============================================================
+   CTU Branded Website Preloader
+   ============================================================ */
+.ctu-preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+.ctu-preloader.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+.ctu-preloader-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1.5rem;
+}
+.ctu-preloader-logo {
+    width: 76px;
+    height: 76px;
+    object-fit: contain;
+    margin-bottom: 0.75rem;
+}
+.ctu-preloader-text {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #0d47a1;
+    letter-spacing: 0.02em;
+}
+.ctu-preloader-subtitle {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #546e7a;
+    letter-spacing: 0.14em;
+    margin-top: 0.15rem;
+    margin-bottom: 1rem;
+}
+.ctu-preloader-spinner {
+    width: 28px;
+    height: 28px;
+    border: 3px solid rgba(13, 71, 161, 0.18);
+    border-top-color: #0d47a1;
+    border-radius: 50%;
+    animation: ctuSpin 0.8s linear infinite;
+}
+@keyframes ctuSpin {
+    to { transform: rotate(360deg); }
+}
+
+/* ============================================================
+   Dashboard Skeleton Screen / Skeleton Loader
+   ============================================================ */
+.ctu-skeleton-wrap {
+    display: block;
+}
+.ctu-skeleton-wrap.is-loaded {
+    display: none;
+}
+.ctu-dashboard-content.is-loading {
+    display: none;
+}
+.ctu-skeleton {
+    position: relative;
+    overflow: hidden;
+    background-color: #e9ecef;
+    border-radius: 0.5rem;
+}
+.ctu-skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    animation: ctuShimmer 1.3s infinite;
+}
+@keyframes ctuShimmer {
+    100% { transform: translateX(100%); }
+}
+.ctu-skeleton-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+.ctu-skeleton-line {
+    height: 14px;
+    margin-bottom: 0.5rem;
+}
+.ctu-skeleton-line.sm { height: 11px; width: 45%; }
+.ctu-skeleton-line.md { width: 70%; }
+.ctu-skeleton-line.lg { width: 92%; }
+.ctu-skeleton-card {
+    height: 96px;
+    border-radius: 0.75rem;
+}
+.ctu-skeleton-row {
+    height: 38px;
+    margin-bottom: 0.5rem;
+    border-radius: 0.375rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ctu-preloader,
+    .ctu-preloader-spinner,
+    .ctu-skeleton::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

@@ -48,6 +48,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } elseif (!in_array($role, ['student', 'staff', 'admin'])) {
                 $action_msg = 'Invalid role specified.';
                 $action_type = 'danger';
+            } elseif (($role === 'student' || $student_id !== '') && !preg_match('/^[0-9]{7}$/', $student_id)) {
+                $action_msg = 'Student ID must be exactly 7 numeric digits (0-9).';
+                $action_type = 'danger';
             } else {
                 $pwdOk = true;
                 if ($role === 'student') {
@@ -117,6 +120,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $action_type = 'danger';
             } elseif (!in_array($role, ['student', 'staff', 'admin'])) {
                 $action_msg = 'Invalid role specified.';
+                $action_type = 'danger';
+            } elseif (($role === 'student' || $student_id !== '') && !preg_match('/^[0-9]{7}$/', $student_id)) {
+                $action_msg = 'Student ID must be exactly 7 numeric digits (0-9).';
                 $action_type = 'danger';
             } else {
                 $pwdOk = true;

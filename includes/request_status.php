@@ -203,8 +203,14 @@ function updateDocumentRequestStatus($request_id, $new_status, $remarks = '') {
     $last_notified = $request['last_notified_status'];
 
     // Conditional update prevents racing with a simultaneous student cancellation
-    $update_stmt = $conn->prepare("UPDATE document_requests SET status = ?, remarks = ?, updated_at = NOW() WHERE id = ? AND is_cancelled = 0");
-    $update_stmt->bind_param("ssi", $new_status, $remarks, $request_id);
+    if ($new_status === 'Completed') {
+        $releasing_user_id = isset($_SESSION['user_id']) ? (int)$_SESSION['user_id'] : null;
+        $update_stmt = $conn->prepare("UPDATE document_requests SET status = ?, remarks = ?, released_by = COALESCE(released_by, ?), released_at = COALESCE(released_at, NOW()), updated_at = NOW() WHERE id = ? AND is_cancelled = 0");
+        $update_stmt->bind_param("ssii", $new_status, $remarks, $releasing_user_id, $request_id);
+    } else {
+        $update_stmt = $conn->prepare("UPDATE document_requests SET status = ?, remarks = ?, updated_at = NOW() WHERE id = ? AND is_cancelled = 0");
+        $update_stmt->bind_param("ssi", $new_status, $remarks, $request_id);
+    }
     $saved = $update_stmt->execute();
     $affected = $update_stmt->affected_rows;
     $update_stmt->close();

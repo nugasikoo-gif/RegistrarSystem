@@ -66,7 +66,9 @@ $stmt->close();
 
 $page_title = 'Student Dashboard';
 include __DIR__ . '/../includes/header.php';
+include __DIR__ . '/../includes/dashboard_skeleton.php';
 ?>
+<div id="dashboardContent" class="ctu-dashboard-content is-loading">
 
 <!-- Clean Campus Hero Header -->
 <div class="student-hero-banner">
@@ -233,4 +235,5 @@ include __DIR__ . '/../includes/header.php';
     </div>
 </div>
 
+</div>
 <?php include __DIR__ . '/../includes/footer.php'; ?>

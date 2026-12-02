@@ -10,7 +10,7 @@ if (!function_exists('getCtuAcademicPrograms')) {
                 'Bachelor of Elementary Education (BEEd)' => ['code'=>'BEEd','department'=>'College of Education','degree_level'=>'Undergraduate','year_levels'=>['1st Year','2nd Year','3rd Year','4th Year','Graduated / Alumni']],
                 'Bachelor of Secondary Education (BSEd – Mathematics)' => ['code'=>'BSEd - Math','department'=>'College of Education','degree_level'=>'Undergraduate','year_levels'=>['1st Year','2nd Year','3rd Year','4th Year','Graduated / Alumni']],
                 'Bachelor in Technology and Livelihood Education (BTLEd – Home Economics)' => ['code'=>'BTLEd - HE','department'=>'College of Education','degree_level'=>'Undergraduate','year_levels'=>['1st Year','2nd Year','3rd Year','4th Year','Graduated / Alumni']],
-                'Bachelor of Science in Fisheries (BSFi)' => ['code'=>'BSFi','department'=>'College of Technology & Engineering / Fisheries','degree_level'=>'Undergraduate','year_levels'=>['1st Year','2nd Year','3rd Year','4th Year','Graduated / Alumni']],
+                'Bachelor of Science in Fisheries (BSFi)' => ['code'=>'BSFi','department'=>'College of Technology & Engineering','degree_level'=>'Undergraduate','year_levels'=>['1st Year','2nd Year','3rd Year','4th Year','Graduated / Alumni']],
                 'Bachelor of Science in Hospitality Management (BSHM)' => ['code'=>'BSHM','department'=>'College of Technology & Engineering','degree_level'=>'Undergraduate','year_levels'=>['1st Year','2nd Year','3rd Year','4th Year','Graduated / Alumni']],
                 'Bachelor of Industrial Technology (BIT)' => ['code'=>'BIT','department'=>'College of Technology & Engineering','degree_level'=>'Undergraduate','year_levels'=>['1st Year','2nd Year','3rd Year','4th Year','Graduated / Alumni']],
                 'Bachelor of Science in Industrial Engineering (BSIE)' => ['code'=>'BSIE','department'=>'College of Technology & Engineering','degree_level'=>'Undergraduate','year_levels'=>['1st Year','2nd Year','3rd Year','4th Year','Graduated / Alumni']],
@@ -45,5 +45,43 @@ if (!function_exists('isValidAcademicCombination')) {
         $programs = getCtuAcademicPrograms();
         if (!isset($programs[$degree_level][$program])) return false;
         return in_array($year_level, $programs[$degree_level][$program]['year_levels'], true);
+    }
+}
+if (!function_exists('getAllSystemPrograms')) {
+    function getAllSystemPrograms($conn) {
+        $all = [];
+        foreach (getCtuAcademicPrograms() as $level => $prog_map) {
+            foreach (array_keys($prog_map) as $prog_name) {
+                $all[$prog_name] = $prog_name;
+            }
+        }
+        $res = $conn->query("SELECT DISTINCT program FROM users WHERE program IS NOT NULL AND program != '' ORDER BY program ASC");
+        if ($res) {
+            while ($row = $res->fetch_assoc()) {
+                $all[$row['program']] = $row['program'];
+            }
+        }
+        ksort($all);
+        return array_values($all);
+    }
+}
+if (!function_exists('getAllSystemDepartments')) {
+    function getAllSystemDepartments($conn) {
+        $all = [];
+        foreach (getCtuAcademicPrograms() as $level => $prog_map) {
+            foreach ($prog_map as $info) {
+                if (!empty($info['department'])) {
+                    $all[$info['department']] = $info['department'];
+                }
+            }
+        }
+        $res = $conn->query("SELECT DISTINCT department FROM users WHERE department IS NOT NULL AND department != '' ORDER BY department ASC");
+        if ($res) {
+            while ($row = $res->fetch_assoc()) {
+                $all[$row['department']] = $row['department'];
+            }
+        }
+        ksort($all);
+        return array_values($all);
     }
 }

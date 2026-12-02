@@ -160,3 +160,39 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
+
+
+/* ============================================================
+   CTU Website Preloader & Dashboard Skeleton Loader
+   ============================================================ */
+(function () {
+    function hidePreloader() {
+        var preloader = document.getElementById('ctuPreloader');
+        if (!preloader || preloader.classList.contains('is-hidden')) return;
+        preloader.classList.add('is-hidden');
+        preloader.setAttribute('aria-hidden', 'true');
+    }
+
+    function revealDashboard() {
+        var skel = document.getElementById('dashboardSkeleton');
+        var content = document.getElementById('dashboardContent');
+        if (skel) skel.classList.add('is-loaded');
+        if (content) content.classList.remove('is-loading');
+    }
+
+    if (document.readyState === 'complete') {
+        hidePreloader();
+        revealDashboard();
+    } else {
+        window.addEventListener('load', function () {
+            hidePreloader();
+            revealDashboard();
+        });
+    }
+
+    // Fallback so preloader/skeleton never remain stuck indefinitely
+    setTimeout(function () {
+        hidePreloader();
+        revealDashboard();
+    }, 3500);
+})();

@@ -10,8 +10,12 @@
 
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/../includes/academic_programs.php';
 
 requireRole('admin');
+
+$all_programs    = getAllSystemPrograms($conn);
+$all_departments = getAllSystemDepartments($conn);
 
 // Defaults: current month date range
 $start_date = trim($_GET['start_date'] ?? date('Y-m-01'));
@@ -233,11 +237,21 @@ include __DIR__ . '/../includes/header.php';
                     </div>
                     <div class="col-md-3">
                         <label class="form-label small fw-semibold text-muted mb-1">Department</label>
-                        <input type="text" name="department" class="form-control form-control-sm" value="<?php echo sanitize($req_dept_filter); ?>">
+                        <select name="department" class="form-select form-select-sm">
+                            <option value="">All Departments</option>
+                            <?php foreach ($all_departments as $dept_name): ?>
+                                <option value="<?php echo sanitize($dept_name); ?>" <?php echo $req_dept_filter === $dept_name ? 'selected' : ''; ?>><?php echo sanitize($dept_name); ?></option>
+                            <?php endforeach; ?>
+                        </select>
                     </div>
                     <div class="col-md-3">
                         <label class="form-label small fw-semibold text-muted mb-1">Program</label>
-                        <input type="text" name="program" class="form-control form-control-sm" value="<?php echo sanitize($req_prog_filter); ?>">
+                        <select name="program" class="form-select form-select-sm">
+                            <option value="">All Programs</option>
+                            <?php foreach ($all_programs as $prog_name): ?>
+                                <option value="<?php echo sanitize($prog_name); ?>" <?php echo $req_prog_filter === $prog_name ? 'selected' : ''; ?>><?php echo sanitize($prog_name); ?></option>
+                            <?php endforeach; ?>
+                        </select>
                     </div>
                 <?php else: ?>
                     <div class="col-md-3">

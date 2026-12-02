@@ -80,7 +80,9 @@ $doc_breakdown = $conn->query("
 
 $page_title = 'Admin Dashboard';
 include __DIR__ . '/../includes/header.php';
+include __DIR__ . '/../includes/dashboard_skeleton.php';
 ?>
+<div id="dashboardContent" class="ctu-dashboard-content is-loading">
 
 <div class="container py-4">
     <!-- Header -->
@@ -243,5 +245,6 @@ include __DIR__ . '/../includes/header.php';
     </div>
 </div>
 
+</div>
 <?php include __DIR__ . '/../includes/footer.php'; ?>
 

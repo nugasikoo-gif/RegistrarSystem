@@ -77,6 +77,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if (!empty($missing)) {
             $error = 'Please fill in all required fields: ' . implode(', ', $missing) . '.';
+        } elseif (!preg_match('/^[0-9]{7}$/', $student_id)) {
+            $error = 'Student ID must be exactly 7 numeric digits (e.g., 1234567).';
         } elseif (!filter_var($personal_gmail, FILTER_VALIDATE_EMAIL)) {
             $error = 'Please enter a valid personal notification email address (e.g., Gmail, Yahoo, Outlook) for status updates.';
         } elseif (!isValidAcademicCombination($degree_level, $program, $year_level)) {
@@ -308,9 +310,9 @@ include 'includes/header.php';
                                     </label>
                                     <select class="auth-input-control" id="degree_level" name="degree_level" required>
                                         <option value="">-- Select Degree Level --</option>
-                                        <option value="Undergraduate" <?php echo $degree_level === 'Undergraduate' ? 'selected' : ''; ?>>Undergraduate</option>
+                                        <option value="Undergraduate" <?php echo $degree_level === 'Undergraduate' ? 'selected' : ''; ?>>Bachelor</option>
                                         <option value="Master's" <?php echo $degree_level === "Master's" ? 'selected' : ''; ?>>Master's</option>
-                                        <option value="Doctoral" <?php echo $degree_level === 'Doctoral' ? 'selected' : ''; ?>>Doctoral</option>
+                                        <option value="Doctoral" <?php echo $degree_level === 'Doctoral' ? 'selected' : ''; ?>>Doctorate</option>
                                     </select>
                                 </div>
                             </div>
